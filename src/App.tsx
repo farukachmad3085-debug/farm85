@@ -166,8 +166,8 @@ export default function App() {
 
   // Calendar logic
   const daysInMonth = useMemo(() => {
-    const start = startOfWeek(startOfMonth(currentMonth));
-    const end = endOfWeek(endOfMonth(currentMonth));
+    const start = startOfWeek(startOfMonth(currentMonth), { weekStartsOn: 1 });
+    const end = endOfWeek(endOfMonth(currentMonth), { weekStartsOn: 1 });
     return eachDayOfInterval({ start, end });
   }, [currentMonth]);
 
@@ -264,7 +264,7 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-7 gap-1 mb-2">
-              {['S', 'S', 'R', 'K', 'J', 'S', 'M'].map((day, i) => (
+              {['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((day, i) => (
                 <div key={i} className="text-center text-[10px] font-bold text-slate-400 uppercase py-2">
                   {day}
                 </div>
@@ -409,7 +409,9 @@ export default function App() {
           <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h1 className="text-3xl font-black tracking-tight mb-1">
-                {isToday(selectedDate) ? "Hari Ini" : format(selectedDate, 'EEEE, d MMMM', { locale: id })}
+                {isToday(selectedDate) 
+                  ? `Hari Ini, ${format(selectedDate, 'EEEE, d MMMM', { locale: id })}` 
+                  : format(selectedDate, 'EEEE, d MMMM', { locale: id })}
               </h1>
               <p className="text-slate-500 font-medium">
                 {filteredTasks.length} tugas untuk dikerjakan
